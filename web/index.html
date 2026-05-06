@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网球训练视频复盘助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="player-zone">
+        <div class="topbar">
+          <div>
+            <h1>网球训练视频复盘助手</h1>
+            <p id="sessionMeta">选择或拖入视频和分析结果文件</p>
+          </div>
+          <div class="actions">
+            <label class="file-button">
+              <input id="videoInput" type="file" accept="video/*" />
+              选择视频
+            </label>
+            <label class="file-button secondary">
+              <input id="dataInput" type="file" accept=".csv,.md,.txt" multiple />
+              导入标注
+            </label>
+          </div>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <video id="video" controls preload="metadata"></video>
+          <div id="emptyState" class="empty-state">
+            <strong>拖入训练视频</strong>
+            <span>可同时拖入 hit_events.csv、rally_segments.csv、review_index.md</span>
+          </div>
+        </div>
+
+        <div class="timeline-panel">
+          <div class="timeline-header">
+            <div>
+              <strong id="currentTimeLabel">00:00.000</strong>
+              <span id="durationLabel">/ 00:00.000</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot hit"></i>击球点</span>
+              <span><i class="dot review"></i>复盘片段</span>
+              <span><i class="dot active"></i>当前</span>
+            </div>
+          </div>
+          <div id="timeline" class="timeline" aria-label="视频复盘进度条" role="slider">
+            <div id="playedBar" class="played-bar"></div>
+            <div id="reviewTrack" class="review-track"></div>
+            <div id="hitTrack" class="hit-track"></div>
+            <div id="playhead" class="playhead"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="review-pane">
+        <div class="stats">
+          <div>
+            <span>击球点</span>
+            <strong id="hitCount">0</strong>
+          </div>
+          <div>
+            <span>复盘点</span>
+            <strong id="reviewCount">0</strong>
+          </div>
+          <div>
+            <span>长回合</span>
+            <strong id="longRallyCount">0</strong>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter active" data-filter="all">全部</button>
+          <button class="filter" data-filter="长回合">长回合</button>
+          <button class="filter" data-filter="完整 rally">完整 rally</button>
+          <button class="filter" data-filter="失误前后">失误前后</button>
+          <button class="filter" data-filter="教练点评">教练点评</button>
+        </div>
+
+        <div class="section-title">
+          <h2>需要复盘的点</h2>
+          <button id="loadDemoButton" type="button">读取默认输出</button>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </aside>
+    </main>
+
+    <template id="reviewItemTemplate">
+      <button class="review-item" type="button">
+        <span class="review-type"></span>
+        <strong class="review-title"></strong>
+        <span class="review-time"></span>
+        <span class="review-focus"></span>
+      </button>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

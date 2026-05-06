@@ -1,0 +1,39 @@
+# Python cache and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Generated analysis output
+output/*
+!output/.gitkeep
+
+# Input media and large video/audio assets
+input/*
+!input/.gitkeep
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.aac
+*.m4a
+
+# Local transcripts or exported review artifacts
+*.srt
+*.vtt
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

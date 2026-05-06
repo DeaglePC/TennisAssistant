@@ -1,0 +1,36 @@
+# MVP tuning values. The Python CLI uses built-in defaults; keep this file as
+# the product-facing rule sheet for future config loading.
+audio:
+  sample_rate: 16000
+  frame_ms: 25
+  min_hit_gap_sec: 0.35
+  threshold_multiplier: 3.2
+  threshold_floor: 900
+
+rally:
+  min_hits: 4
+  long_rally_hits: 8
+  max_gap_sec: 3.0
+  pre_roll_sec: 2.0
+  post_roll_sec: 2.0
+
+clips:
+  top_n: 14
+  max_clip_sec: 45
+  error_before_sec: 5
+  error_after_sec: 2
+
+coach_feedback:
+  context_before_sec: 8
+  context_after_sec: 8
+  keywords:
+    - 击球点
+    - 转肩
+    - 脚步
+    - 重心
+    - 随挥
+    - 早点
+    - 准备
+    - 引拍
+    - 放松
+    - 往前
